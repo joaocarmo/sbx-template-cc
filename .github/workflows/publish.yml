@@ -17,8 +17,8 @@ concurrency:
 env:
   IMAGE: docker.io/${{ vars.DOCKERHUB_NAMESPACE }}/claude-extended
   # Renovate bumps both; the sha256 is of DockerSandboxes-linux-amd64-ubuntu2604.deb
-  SBX_VERSION: v0.54.1
-  SBX_DEB_SHA256: e103deb9c514adbcf33926828fbc9cdba6683b37184ce203044313d553427494
+  SBX_VERSION: v0.55.0
+  SBX_DEB_SHA256: 96b0cfeadae0130882435e8c119c5fe8f83584eaee48edafe88fb697c8a818e1
 
 jobs:
   # Boots the kit from source in a real sandbox. Runners only have KVM on x86, so this is an amd64
