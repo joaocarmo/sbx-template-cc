@@ -4,7 +4,7 @@ A [Docker Sandboxes](https://docs.docker.com/ai/sandboxes/) kit for Claude Code.
 It extends Docker's
 [`sbx/claude`](https://dhi.io/catalog/claude) workload with:
 
-- [`git-ssh-sign`](https://github.com/docker/sbx-kits-contrib/tree/v3/git-ssh-sign): signs commits
+- [`git-ssh-sign`](https://dhi.io/catalog/git-ssh-sign): signs commits
   and tags with your host's SSH key (run `ssh-add` on the host first).
 - [`claude-sbx-statusline`](https://github.com/docker/sbx-kits-contrib/tree/v3/claude-sbx-statusline):
   two-line terminal status line (replaces the base kit's Docker Desktop status feed).
