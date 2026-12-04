@@ -90,7 +90,7 @@ jobs:
 
       - id: upstream
         run: |
-          version=$(sed -n 's|.*docker/sbx-kit-claude:\([^[:space:]]*\).*|\1|p' claude-extended/claude-extended.yaml)
+          version=$(sed -n 's|.*docker.io/sbx/claude:\([^[:space:]]*\).*|\1|p' claude-extended/claude-extended.yaml)
           test -n "$version"
           echo "version=$version" >> "$GITHUB_OUTPUT"
 
