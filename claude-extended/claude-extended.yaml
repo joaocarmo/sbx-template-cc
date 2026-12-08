@@ -62,3 +62,13 @@ capabilities:
               echo "claude-extended: nodejs-26 install failed; hooks that call node will fail" >&2
           user: "0"
           description: Install Node.js for plugin hooks
+        # Most projects use pnpm; pnpm switches to each project's packageManager version itself
+        - command:
+            - sh
+            - -c
+            - |
+              command -v pnpm >/dev/null && exit 0
+              npm install -g --no-fund --no-audit pnpm@12.26.0 \
+                || echo "claude-extended: pnpm install failed" >&2
+          user: "0"
+          description: Install pnpm

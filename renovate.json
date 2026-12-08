@@ -29,6 +29,16 @@
       ],
       "depNameTemplate": "docker/sbx-releases",
       "datasourceTemplate": "github-release-attachments"
+    },
+    {
+      "customType": "regex",
+      "managerFilePatterns": [
+        "/^claude-extended/claude-extended\\.yaml$/"
+      ],
+      "matchStrings": [
+        "npm install -g [^\\n]*?(?<depName>pnpm)@(?<currentValue>\\d\\S*)"
+      ],
+      "datasourceTemplate": "npm"
     }
   ],
   "packageRules": [
