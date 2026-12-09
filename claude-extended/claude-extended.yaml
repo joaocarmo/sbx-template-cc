@@ -48,17 +48,28 @@ capabilities:
               chmod +x /home/agent/.local/bin/hostname
           user: "1000"
           description: Provide a hostname command for the statusline
-        # Plugin hooks (e.g. ponytail) call node, which the claude base image doesn't ship
+        # Plugin hooks (e.g. ponytail) call node and the pnpm step needs npm; the claude base image ships neither
         - command:
             - sh
             - -c
             - |
-              command -v node >/dev/null && exit 0
+              command -v node >/dev/null && command -v npm >/dev/null && exit 0
               # Retry: the workload's background apt-get update may hold the apt lock
               for i in 1 2 3 4 5 6 7 8 9 10; do
-                apt-get update -qq && apt-get install -y -qq nodejs-26 && exit 0
+                apt-get update -qq && apt-get install -y -qq nodejs-26 npm-12 && exit 0
                 sleep 3
               done
-              echo "claude-extended: nodejs-26 install failed; hooks that call node will fail" >&2
+              echo "claude-extended: nodejs-26 or npm-12 install failed; hooks that call node will fail" >&2
           user: "0"
-          description: Install Node.js for plugin hooks
+          description: Install Node.js and npm
+        # Most projects use pnpm; pnpm switches to each project's packageManager version itself
+        # npm 12 skips install scripts by default; pnpm's postinstall swaps its bin for the native executable
+        - command:
+            - sh
+            - -c
+            - |
+              command -v pnpm >/dev/null && exit 0
+              npm install -g --allow-scripts=pnpm --no-fund --no-audit pnpm@12.26.0 \
+                || echo "claude-extended: pnpm install failed" >&2
+          user: "0"
+          description: Install pnpm
