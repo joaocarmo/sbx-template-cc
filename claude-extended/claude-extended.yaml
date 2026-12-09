@@ -63,12 +63,13 @@ capabilities:
           user: "0"
           description: Install Node.js and npm
         # Most projects use pnpm; pnpm switches to each project's packageManager version itself
+        # npm 12 skips install scripts by default; pnpm's postinstall swaps its bin for the native executable
         - command:
             - sh
             - -c
             - |
               command -v pnpm >/dev/null && exit 0
-              npm install -g --no-fund --no-audit pnpm@12.26.0 \
+              npm install -g --allow-scripts=pnpm --no-fund --no-audit pnpm@12.26.0 \
                 || echo "claude-extended: pnpm install failed" >&2
           user: "0"
           description: Install pnpm
