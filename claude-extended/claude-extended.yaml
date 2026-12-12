@@ -7,7 +7,7 @@ kits:
   - ref: docker.io/sbx/git-ssh-sign:1.0.4
     digest: sha256:4525b226a253a07a230823d6ae627488d0a2d1e9c6170f57821572bf788e701c
   - ref: docker.io/sbx/claude-sbx-statusline:1.0.0
-    digest: sha256:8c31e5f7c8464d43a2ee5268c022069c203607d9fc499e674b7890410c1bc270
+    digest: sha256:b3ab13126f321f4cf748472f9fecde339d95969e559640fa60cc9bbb3915359c
 capabilities:
   # git-ssh-sign doesn't request this itself yet
   - type: com.docker.sandbox/git-identity@1
