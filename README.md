@@ -60,6 +60,10 @@ sbx run docker.io/joaopestana/claude-extended:latest --name my-project . ~/.conf
 The sandbox network policy blocks port 22, so the kit rewrites GitHub SSH remotes to HTTPS. Commit
 signing still uses your SSH agent.
 
+The base image ships `gh`. To authenticate it, store a GitHub token on the host with
+`sbx secret set github`. The sandbox proxy injects it as `GH_TOKEN`, so the real token never enters
+the sandbox.
+
 ## Development
 
 Run from source (needs a `docker-container` buildx builder):
