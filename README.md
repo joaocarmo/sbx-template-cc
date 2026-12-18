@@ -8,6 +8,8 @@ It extends Docker's
   and tags with your host's SSH key (run `ssh-add` on the host first).
 - [`claude-sbx-statusline`](https://github.com/docker/sbx-kits-contrib/tree/v3/claude-sbx-statusline):
   two-line terminal status line (replaces the workload's Docker Desktop status feed).
+- Node.js 26, npm 12 and pnpm: plugin hooks call `node`, and pnpm switches to each project's
+  `packageManager` version.
 
 Built for Apple silicon (linux/arm64).
 
