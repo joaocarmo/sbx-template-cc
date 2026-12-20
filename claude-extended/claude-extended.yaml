@@ -70,7 +70,7 @@ capabilities:
             - -c
             - |
               command -v pnpm >/dev/null && exit 0
-              HOME=/root npm install -g --allow-scripts=pnpm --no-fund --no-audit pnpm@12.30.0 \
+              HOME=/root npm install -g --allow-scripts=pnpm --no-fund --no-audit pnpm@12.30.1 \
                 || echo "claude-extended: pnpm install failed" >&2
           user: "0"
           description: Install pnpm
