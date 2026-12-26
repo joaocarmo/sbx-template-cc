@@ -3,7 +3,7 @@ schemaVersion: "3"
 kind: set
 kits:
   - ref: docker.io/sbx/claude:2.1.358
-    digest: sha256:11fdf6ea555264591102150c54c96b1a04cf52cbbd7a986df4b395767916da96
+    digest: sha256:a55fb7c2cd7ced62aa72c948b1f6ce0fa270ee35985b7b779830e2dcfe2dc01c
   - ref: docker.io/sbx/git-ssh-sign:1.0.4
     digest: sha256:4525b226a253a07a230823d6ae627488d0a2d1e9c6170f57821572bf788e701c
   - ref: docker.io/sbx/claude-sbx-statusline:1.0.0
