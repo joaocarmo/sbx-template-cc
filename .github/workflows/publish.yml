@@ -24,14 +24,13 @@ jobs:
   # Boots the kit from source in a real sandbox. Runners only have KVM on x86, so this is an amd64
   # build; the published arm64 image can't boot here.
   test:
+    needs: lockfile
     runs-on: ubuntu-26.04
     timeout-minutes: 20
     steps:
       - uses: actions/checkout@v7.0.1
         with:
           persist-credentials: false
-
-      - uses: github/gh-actions-lock@verify/v0.5.1
 
       # sbx builds the source kit with buildx, which needs a builder that can export OCI.
       - uses: docker/setup-buildx-action@v4.4.1
@@ -81,11 +80,23 @@ jobs:
           sbx exec ci sh -c 'test ! -e ~/.npm || test -w ~/.npm'
           sbx exec ci gh --version
 
+  lockfile:
+    runs-on: ubuntu-26.04
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v7.0.1
+        with:
+          persist-credentials: false
+
+      - uses: github/gh-actions-lock@verify/v0.5.1
+
   # docker/github-builder fails here: its BuildKit lacks moby.buildkit.frontend.inputs, which the sandbox-kit frontend needs.
   build:
     needs: test
     runs-on: ubuntu-26.04
     timeout-minutes: 15
+    # dockerhub holds the push token, and only main can use it. dockerhub-pr holds nothing.
+    environment: ${{ github.event_name == 'pull_request' && 'dockerhub-pr' || 'dockerhub' }}
     permissions:
       contents: read
       id-token: write
@@ -142,3 +153,17 @@ jobs:
         env:
           DIGEST: ${{ steps.build.outputs.digest }}
         run: sbx kit sign "$IMAGE@$DIGEST"
+
+  # The ruleset requires this job, so a change to the jobs above needs no change there.
+  check:
+    # Without this, a failed job would skip the check, and GitHub counts a skipped check as passed.
+    if: always()
+    needs: [test, build]
+    runs-on: ubuntu-26.04
+    timeout-minutes: 5
+    permissions: {}
+    steps:
+      - name: Require every job to succeed
+        env:
+          NEEDS: ${{ toJSON(needs) }}
+        run: jq -e 'all(.[]; .result == "success")' <<<"$NEEDS"

@@ -81,13 +81,20 @@ reach the daemon), and set it back to `true` afterwards.
 Every push to `main` smoke-tests, builds, pushes and signs the image. Pull requests smoke-test and build.
 
 [Renovate](https://github.com/apps/renovate) keeps dependencies up to date and automerges
-non-major updates.
+non-major updates. Docker digests merge at once. pnpm and the sbx installer wait 7 days first. GitHub
+Actions wait 7 days, then for a review.
 
 After you change a `uses:` line, run [`gh actions-lock`](https://github.com/github/gh-actions-lock) and
 commit `.github/workflows/actions.lock`.
 
-CI needs the repo variable `DOCKERHUB_NAMESPACE` and the secret `DOCKERHUB_TOKEN`
-(Docker Hub access token, Read & Write), plus `DOCKERHUB_READ_TOKEN` (Read-only) for the smoke test.
+CI needs:
+
+- the repo variable `DOCKERHUB_NAMESPACE`;
+- the secret `DOCKERHUB_TOKEN` (Docker Hub access token, Read & Write) in the environment `dockerhub`,
+  which only `main` can use;
+- the repo secret `DOCKERHUB_READ_TOKEN` (Read-only) for the smoke test.
+
+[joaocarmo/.github](https://github.com/joaocarmo/.github) holds the repository settings and the ruleset.
 
 ## License
 
