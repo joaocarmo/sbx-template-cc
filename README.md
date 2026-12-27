@@ -83,6 +83,9 @@ Every push to `main` smoke-tests, builds, pushes and signs the image. Pull reque
 [Renovate](https://github.com/apps/renovate) keeps dependencies up to date and automerges
 non-major updates.
 
+After you change a `uses:` line, run [`gh actions-lock`](https://github.com/github/gh-actions-lock) and
+commit `.github/workflows/actions.lock`.
+
 CI needs the repo variable `DOCKERHUB_NAMESPACE` and the secret `DOCKERHUB_TOKEN`
 (Docker Hub access token, Read & Write), plus `DOCKERHUB_READ_TOKEN` (Read-only) for the smoke test.
 
