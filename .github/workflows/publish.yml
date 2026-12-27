@@ -24,6 +24,7 @@ jobs:
   # Boots the kit from source in a real sandbox. Runners only have KVM on x86, so this is an amd64
   # build; the published arm64 image can't boot here.
   test:
+    needs: lockfile
     runs-on: ubuntu-26.04
     timeout-minutes: 20
     steps:
