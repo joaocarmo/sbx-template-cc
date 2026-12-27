@@ -53,6 +53,23 @@
       "automerge": true
     },
     {
+      "description": "Give a registry time to pull a compromised release. Docker digests stay immediate, because they carry security fixes",
+      "matchDatasources": [
+        "npm",
+        "github-release-attachments"
+      ],
+      "minimumReleaseAge": "7 days"
+    },
+    {
+      "description": "Actions run with the push token, so they wait 7 days and a review. actions.lock pins their commits, so the workflows keep version tags",
+      "matchManagers": [
+        "github-actions"
+      ],
+      "minimumReleaseAge": "7 days",
+      "automerge": false,
+      "pinDigests": false
+    },
+    {
       "description": "The verify action is released under verify/vX.Y.Z tags",
       "matchManagers": [
         "github-actions"
